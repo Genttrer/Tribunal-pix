@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tribunal Supremo de Cuentos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes clásicas y legibles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Variables de diseño: madera oscura, oro judicial y terciopelo rojo */
+        :root {
+            --wood-dark: #1c0f08;
+            --wood-mid: #3a1f10;
+            --wood-light: #5c331c;
+            --gold: #d4af37;
+            --gold-bright: #f7dc6f;
+            --velvet: #8e1616;
+            --velvet-bright: #b91c1c;
+            --velvet-dark: #540a0a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--wood-dark);
+            color: #fdf5e6;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .font-judge {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Textura de paneles de madera marrón */
+        .wood-panel {
+            background:
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(0,0,0,0.08) 0px,
+                    rgba(0,0,0,0.08) 2px,
+                    transparent 2px,
+                    transparent 22px
+                ),
+                linear-gradient(180deg, #4b2816 0%, #31190c 55%, #1a0c06 100%);
+            box-shadow: inset 0 2px 16px rgba(0,0,0,0.65);
+        }
+
+        /* Mesa del juez en primer plano */
+        .wood-desk {
+            background:
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(255,210,160,0.03) 0px,
+                    rgba(255,210,160,0.03) 2px,
+                    transparent 2px,
+                    transparent 12px
+                ),
+                linear-gradient(180deg, #6e3d21 0%, #4b2713 28%, #281308 100%);
+            border-top: 5px solid #965b36;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.8), inset 0 3px 10px rgba(255,220,170,0.2);
+        }
+
+        /* Cinta / telón de terciopelo rojo */
+        .velvet-btn {
+            background: linear-gradient(135deg, var(--velvet-bright) 0%, var(--velvet) 50%, var(--velvet-dark) 100%);
+            border: 1.5px solid rgba(247, 220, 111, 0.5);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.5), inset 0 1px 4px rgba(255,255,255,0.22);
+            transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        .velvet-btn:hover {
+            background: linear-gradient(135deg, #d62828 0%, #a4161a 55%, #660708 100%);
+            box-shadow: 0 6px 20px rgba(185, 28, 28, 0.45), inset 0 1px 6px rgba(255,255,255,0.3);
+            transform: translateY(-1px);
+        }
+
+        /* Pergamino para la sentencia */
+        .parchment {
+            background: radial-gradient(circle at center, #fdf3d7 0%, #ebd197 72%, #cfa960 100%);
+            color: #2b1708;
+            border: 4px solid #7c4d25;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.88), inset 0 0 35px rgba(124,77,37,0.25);
+        }
+
+        /* Sello rojo de lacre */
+        .wax-seal {
+            background: radial-gradient(circle at 35% 35%, #dc2626 0%, #991b1b 65%, #5c0b0b 100%);
+            border: 2px dashed #fca5a5;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.55);
+        }
+
+        /* Sacudida de pantalla al golpear el martillo */
+        @keyframes screenShake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            15% { transform: translate(-9px, 7px) rotate(-0.6deg); }
+            30% { transform: translate(9px, -6px) rotate(0.6deg); }
+            45% { transform: translate(-7px, 5px) rotate(-0.4deg); }
+            60% { transform: translate(6px, -4px) rotate(0.3deg); }
+            75% { transform: translate(-3px, 2px) rotate(0deg); }
+        }
+        .shake {
+            animation: screenShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* Animación de golpe del martillo */
+        @keyframes gavelStrike {
+            0% { transform: rotate(0deg) translateY(0); }
+            25% { transform: rotate(38deg) translateY(-28px); }
+            48% { transform: rotate(-30deg) translateY(20px); }
+            65% { transform: rotate(-16deg) translateY(8px); }
+            85% { transform: rotate(4deg) translateY(-2px); }
+            100% { transform: rotate(0deg) translateY(0); }
+        }
+        .gavel-hitting {
+            transform-origin: 78% 74%;
+            animation: gavelStrike 0.6s ease-in-out;
+        }
+
+        /* Onda de impacto del martillo */
+        @keyframes impactRing {
+            0% { transform: scale(0.2); opacity: 1; }
+            100% { transform: scale(3.1); opacity: 0; }
+        }
+        .impact-ring {
+            animation: impactRing 0.55s ease-out forwards;
+        }
+
+        /* Lip-sync: boca abriéndose y cerrándose */
+        @keyframes mouthTalk {
+            0%, 100% { transform: scaleY(0.22); }
+            50% { transform: scaleY(1.45); }
+        }
+        .talking .char-mouth {
+            transform-origin: center;
+            animation: mouthTalk 0.2s infinite ease-in-out;
+        }
+
+        /* Balanceo y gesticulación al hablar */
+        @keyframes talkBounce {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-6px) rotate(-1.5deg); }
+            75% { transform: translateY(-4px) rotate(1.5deg); }
+        }
+        .talking .char-body {
+            transform-origin: bottom center;
+            animation: talkBounce 0.42s infinite ease-in-out;
+        }
+
+        @keyframes armWave {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-22deg); }
+        }
+        .talking .char-arm {
+            transform-origin: top center;
+            animation: armWave 0.36s infinite ease-in-out;
+        }
+
+        /* Gota de sudor nerviosa */
+        @keyframes sweatDrop {
+            0% { transform: translateY(0); opacity: 0; }
+            25% { opacity: 1; }
+            100% { transform: translateY(18px); opacity: 0; }
+        }
+        .nervous .sweat {
+            display: block !important;
+            animation: sweatDrop 1.1s infinite ease-in;
+        }
+
+        /* Animaciones del público */
+        @keyframes crowdIdle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        .crowd-bob {
+            animation: crowdIdle 3s infinite ease-in-out;
+        }
+
+        @keyframes crowdShock {
+            0%, 100% { transform: translateY(0); }
+            35% { transform: translateY(-13px) scale(1.06); }
+            70% { transform: translateY(-4px); }
+        }
+        .crowd-shocked {
+            animation: crowdShock 0.45s ease-in-out 2;
+        }
+
+        @keyframes crowdCheer {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-14px) rotate(-4deg); }
+            75% { transform: translateY(-14px) rotate(4deg); }
+        }
+        .crowd-cheer {
+            animation: crowdCheer 0.4s infinite ease-in-out;
+        }
+
+        /* Signos !? flotantes sobre el público */
+        @keyframes popSign {
+            0% { transform: translateY(6px) scale(0.4); opacity: 0; }
+            40% { transform: translateY(-10px) scale(1.2); opacity: 1; }
+            100% { transform: translateY(-22px) scale(1); opacity: 0; }
+        }
+        .sign-pop {
+            animation: popSign 1.1s ease-out forwards;
+        }
+
+        /* Pulso del botón de micrófono */
+        @keyframes micPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.8); }
+            50% { box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
+        }
+        .mic-active {
+            animation: micPulse 1.1s infinite;
+        }
+
+        /* Entrada caminando de los policías */
+        @keyframes walkBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .police-walking {
+            animation: walkBob 0.35s infinite ease-in-out;
+        }
+
+        /* Confetti simple */
+        @keyframes confettiFall {
+            0% { transform: translateY(-20vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0.9; }
+        }
+        .confetti-piece {
+            position: fixed;
+            top: 0;
+            width: 10px;
+            height: 14px;
+            z-index: 60;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+
+        /* Scroll horizontal limpio */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="h-screen w-screen overflow-hidden relative">
+
+    <div id="app-root" class="h-full w-full relative overflow-hidden">
+
+        <!-- ========================================================= -->
+        <!-- 1. MENÚ PRINCIPAL (Madera oscura y telón/pañuelo rojo)     -->
+        <!-- ========================================================= -->
+        <section id="menu-screen" class="h-full w-full wood-panel flex flex-col items-center justify-between p-4 sm:p-8 relative z-20 overflow-y-auto">
+            <!-- Cortinas y telón rojo superior -->
+            <div class="pointer-events-none fixed top-0 left-0 right-0 h-5 sm:h-7 bg-gradient-to-b from-[#660708] via-[#a4161a] to-[#540a0a] border-b-2 border-[#d4af37] shadow-xl z-10"></div>
+            <div class="pointer-events-none fixed top-0 left-0 h-full w-8 sm:w-20 bg-gradient-to-r from-[#540a0a] via-[#8e1616] to-transparent opacity-90 border-r-2 border-[#d4af37]/30"></div>
+            <div class="pointer-events-none fixed top-0 right-0 h-full w-8 sm:w-20 bg-gradient-to-l from-[#540a0a] via-[#8e1616] to-transparent opacity-90 border-l-2 border-[#d4af37]/30"></div>
+
+            <!-- Cabecera del Menú -->
+            <header class="text-center mt-5 sm:mt-8 z-20 max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full velvet-btn text-xs sm:text-sm font-semibold tracking-widest uppercase text-[#f7dc6f] mb-3">
+                    <span>⚖️</span> Sala de Audiencia Real <span>⚖️</span>
+                </div>
+                <h1 class="font-judge text-3xl sm:text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-[#fef08a] via-[#d4af37] to-[#9a7b0c] drop-shadow-lg leading-tight">
+                    Tribunal Supremo de Cuentos
+                </h1>
+                <p class="mt-2 sm:mt-3 text-amber-100/90 text-sm sm:text-base max-w-xl mx-auto">
+                    Eres el Juez. Escucha al acusador y al acusado, interrógalos por <strong>voz o texto</strong> y golpea el martillo para dictar sentencia.
+                </p>
+            </header>
+
+            <!-- Expedientes de Casos -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 w-full max-w-6xl my-5 sm:my-7 z-20 px-2">
+                <!-- Caso 1 -->
+                <article class="bg-[#2a150b]/95 border-2 border-[#7a4526] hover:border-[#d4af37] rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col">
+                    <div class="velvet-btn px-4 py-2 flex items-center justify-between">
+                        <span class="font-judge text-xs font-bold tracking-wider text-[#f7dc6f]">EXPEDIENTE #001</span>
+                        <span class="text-xs bg-black/30 px-2 py-0.5 rounded-full text-amber-100">Propiedad</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-4xl mb-2 flex items-center gap-2">
+                                <span>🐷</span><span class="text-sm text-amber-400 font-judge">VS</span><span>🐺</span>
+                            </div>
+                            <h2 class="font-judge text-lg sm:text-xl font-bold text-[#f7dc6f] leading-snug">
+                                El Lobo Feroz vs. Los Tres Cerditos
+                            </h2>
+                            <p class="mt-2 text-xs sm:text-sm text-amber-100/80 leading-relaxed">
+                                <strong>Acusador:</strong> Cerdito Albañil<br>
+                                <strong>Acusado:</strong> Lobo Feroz<br>
+                                Soplar y derrumbar casas de paja y madera sin licencia de demolición.
+                            </p>
+                        </div>
+                        <button onclick="startCase('cerditos')" class="mt-5 w-full py-3 rounded-xl velvet-btn font-judge font-bold text-sm sm:text-base text-white tracking-wide cursor-pointer">
+                            Abrir Juicio 🔨
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Caso 2 -->
+                <article class="bg-[#2a150b]/95 border-2 border-[#7a4526] hover:border-[#d4af37] rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col">
+                    <div class="velvet-btn px-4 py-2 flex items-center justify-between">
+                        <span class="font-judge text-xs font-bold tracking-wider text-[#f7dc6f]">EXPEDIENTE #002</span>
+                        <span class="text-xs bg-black/30 px-2 py-0.5 rounded-full text-amber-100">Hogar</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-4xl mb-2 flex items-center gap-2">
+                                <span>🐻</span><span class="text-sm text-amber-400 font-judge">VS</span><span>👧</span>
+                            </div>
+                            <h2 class="font-judge text-lg sm:text-xl font-bold text-[#f7dc6f] leading-snug">
+                                Ricitos de Oro vs. Familia Oso
+                            </h2>
+                            <p class="mt-2 text-xs sm:text-sm text-amber-100/80 leading-relaxed">
+                                <strong>Acusador:</strong> Papá Oso<br>
+                                <strong>Acusado:</strong> Ricitos de Oro<br>
+                                Allanamiento de morada, robo de gachas y destrucción de silla artesanal.
+                            </p>
+                        </div>
+                        <button onclick="startCase('ricitos')" class="mt-5 w-full py-3 rounded-xl velvet-btn font-judge font-bold text-sm sm:text-base text-white tracking-wide cursor-pointer">
+                            Abrir Juicio 🔨
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Caso 3 -->
+                <article class="bg-[#2a150b]/95 border-2 border-[#7a4526] hover:border-[#d4af37] rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col">
+                    <div class="velvet-btn px-4 py-2 flex items-center justify-between">
+                        <span class="font-judge text-xs font-bold tracking-wider text-[#f7dc6f]">EXPEDIENTE #003</span>
+                        <span class="text-xs bg-black/30 px-2 py-0.5 rounded-full text-amber-100">Fraude</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-4xl mb-2 flex items-center gap-2">
+                                <span>🧺</span><span class="text-sm text-amber-400 font-judge">VS</span><span>🐺</span>
+                            </div>
+                            <h2 class="font-judge text-lg sm:text-xl font-bold text-[#f7dc6f] leading-snug">
+                                Caperucita Roja vs. El Lobo Feroz
+                            </h2>
+                            <p class="mt-2 text-xs sm:text-sm text-amber-100/80 leading-relaxed">
+                                <strong>Acusador:</strong> Caperucita Roja<br>
+                                <strong>Acusado:</strong> Lobo Feroz<br>
+                                Suplantación de identidad de la abuelita y uso indebido de camisón.
+                            </p>
+                        </div>
+                        <button onclick="startCase('caperucita')" class="mt-5 w-full py-3 rounded-xl velvet-btn font-judge font-bold text-sm sm:text-base text-white tracking-wide cursor-pointer">
+                            Abrir Juicio 🔨
+                        </button>
+                    </div>
+                </article>
+            </div>
+
+            <footer class="text-center text-xs text-amber-200/65 z-20 pb-2">
+                Sube el volumen para escuchar las voces en español y el golpe del martillo.
+            </footer>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. SALA DEL TRIBUNAL (Vista en primera persona del Juez)   -->
+        <!-- ========================================================= -->
+        <section id="courtroom-screen" class="hidden h-full w-full flex flex-col relative">
+
+            <!-- Barra superior -->
+            <header class="h-12 sm:h-14 bg-[#170b05]/95 border-b border-[#7a4526] flex items-center justify-between px-3 sm:px-6 z-30 shrink-0">
+                <button onclick="returnToMenu()" class="px-3 py-1.5 rounded-lg bg-[#3e2112] hover:bg-[#5c331c] border border-[#d4af37]/40 text-xs sm:text-sm font-medium text-amber-100 cursor-pointer">
+                    ← Casos
+                </button>
+                <h2 id="court-case-title" class="font-judge text-sm sm:text-lg font-bold text-[#f7dc6f] truncate px-2">
+                    Caso
+                </h2>
+                <div class="flex items-center gap-2">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" class="px-2.5 py-1.5 rounded-lg bg-[#3e2112] hover:bg-[#5c331c] border border-[#d4af37]/40 text-xs sm:text-sm text-amber-100 cursor-pointer">
+                        🔊 Voz ON
+                    </button>
+                    <button onclick="openVerdictModal()" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg velvet-btn text-xs font-bold text-white cursor-pointer">
+                        🔨 Sentencia
+                    </button>
+                </div>
+            </header>
+
+            <!-- Escena principal: paredes, público, acusador y acusado -->
+            <div class="flex-1 relative overflow-hidden bg-gradient-to-b from-[#1e0f07] via-[#341b0d] to-[#1c0d06]">
+
+                <!-- Paredes de madera, columnas y cortinas rojas -->
+                <div class="absolute inset-0 pointer-events-none">
+                    <div class="w-full h-full flex justify-around opacity-40">
+                        <div class="w-1/5 h-full border-x-4 border-[#130803] bg-[#4a2614]"></div>
+                        <div class="w-1/5 h-full border-x-4 border-[#130803] bg-[#4a2614]"></div>
+                        <div class="w-1/5 h-full border-x-4 border-[#130803] bg-[#4a2614]"></div>
+                    </div>
+                    <div class="absolute top-0 left-0 w-10 sm:w-20 h-full bg-gradient-to-r from-[#540a0a] via-[#8e1616] to-transparent border-r border-[#d4af37]/30"></div>
+                    <div class="absolute top-0 right-0 w-10 sm:w-20 h-full bg-gradient-to-l from-[#540a0a] via-[#8e1616] to-transparent border-l border-[#d4af37]/30"></div>
+                    <!-- Escudo superior -->
+                    <div class="absolute top-2 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#5c0c0c]/95 border border-[#d4af37] text-[#f7dc6f] text-[11px] sm:text-xs font-judge tracking-widest shadow-lg">
+                        ⚖️ AUDIENCIA REAL ⚖️
+                    </div>
+                </div>
+
+                <!-- Bancada de PÚBLICO animado al fondo -->
+                <div id="audience-container" class="absolute top-10 sm:top-12 left-1/2 -translate-x-1/2 w-full max-w-3xl flex justify-center items-end gap-2 sm:gap-5 px-6 z-10">
+                    <!-- SVGs del público generados por JS -->
+                </div>
+
+                <!-- Contenedor de signos !? flotantes -->
+                <div id="crowd-signs" class="absolute top-6 left-1/2 -translate-x-1/2 w-full max-w-lg h-12 pointer-events-none z-20 flex justify-around"></div>
+
+                <!-- Globos de diálogo centrales -->
+                <div class="absolute top-24 sm:top-28 left-1/2 -translate-x-1/2 w-[92%] max-w-xl z-30 pointer-events-none">
+                    <div id="dialogue-bubble" class="bg-[#fdf6e3]/95 text-[#2c1808] border-2 border-[#8e1616] rounded-2xl p-3 sm:p-4 shadow-2xl">
+                        <div class="flex items-center justify-between mb-1">
+                            <span id="speaker-label" class="font-judge text-xs sm:text-sm font-bold text-[#8e1616] uppercase tracking-wider">
+                                Iniciando juicio...
+                            </span>
+                            <span id="phase-pill" class="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 font-semibold">
+                                Fase 1
+                            </span>
+                        </div>
+                        <p id="dialogue-text" class="text-xs sm:text-sm md:text-base font-medium leading-snug">
+                            Preparando los alegatos iniciales...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PODIOS: ACUSADOR (izq) y ACUSADO (der) -->
+                <div class="absolute inset-x-0 bottom-0 flex justify-between items-end px-3 sm:px-10 md:px-16 pb-2 sm:pb-4 z-20 max-w-6xl mx-auto">
+
+                    <!-- ACUSADOR -->
+                    <div id="accuser-stage" onclick="selectTarget('accuser')" class="flex flex-col items-center cursor-pointer transition-transform duration-500">
+                        <div id="accuser-badge" class="mb-1 px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#8e1616] text-amber-100 border border-[#f7dc6f] shadow">
+                            ACUSADOR
+                        </div>
+                        <div id="accuser-svg-wrap" class="w-28 h-28 sm:w-40 sm:h-40 md:w-48 md:h-48 transition-transform duration-300"></div>
+                        <div class="w-32 sm:w-44 h-6 sm:h-8 bg-gradient-to-b from-[#6e3d21] to-[#2e160b] border-t-2 border-[#d4af37]/50 rounded-t-md shadow-xl flex items-center justify-center">
+                            <span id="accuser-name-label" class="text-[11px] sm:text-xs font-judge text-[#f7dc6f] truncate px-2">Acusador</span>
+                        </div>
+                    </div>
+
+                    <!-- ACUSADO -->
+                    <div id="accused-stage" onclick="selectTarget('accused')" class="flex flex-col items-center cursor-pointer transition-transform duration-500">
+                        <div id="accused-badge" class="mb-1 px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#3e2112] text-amber-100 border border-[#7a4526] shadow">
+                            ACUSADO
+                        </div>
+                        <div id="accused-svg-wrap" class="w-28 h-28 sm:w-40 sm:h-40 md:w-48 md:h-48 transition-transform duration-300"></div>
+                        <div class="w-32 sm:w-44 h-6 sm:h-8 bg-gradient-to-b from-[#6e3d21] to-[#2e160b] border-t-2 border-[#d4af37]/50 rounded-t-md shadow-xl flex items-center justify-center">
+                            <span id="accused-name-label" class="text-[11px] sm:text-xs font-judge text-[#f7dc6f] truncate px-2">Acusado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOS POLICÍAS ANIMADOS (entran caminando al dictar sentencia) -->
+                <div id="police-squad" class="hidden absolute bottom-4 left-0 z-40 pointer-events-none flex items-end gap-2 sm:gap-4 transition-transform duration-[1800ms] ease-out" style="transform: translateX(-140%);">
+                    <!-- Policía 1 -->
+                    <div class="police-walking flex flex-col items-center">
+                        <span class="bg-blue-900 text-yellow-300 text-[10px] font-bold px-2 py-0.5 rounded-full mb-1 border border-yellow-400">¡ALTO!</span>
+                        <svg viewBox="0 0 120 150" class="w-20 h-24 sm:w-28 sm:h-32 drop-shadow-2xl">
+                            <!-- Porra -->
+                            <rect x="88" y="70" width="10" height="44" rx="5" transform="rotate(-20 88 70)" fill="#1f2937" stroke="#000" stroke-width="2"/>
+                            <!-- Cuerpo -->
+                            <rect x="30" y="75" width="60" height="62" rx="12" fill="#1e3a8a"/>
+                            <circle cx="48" cy="96" r="6" fill="#facc15"/>
+                            <!-- Cabeza -->
+                            <circle cx="60" cy="52" r="24" fill="#f1c27d"/>
+                            <!-- Gorra -->
+                            <path d="M30 38 Q60 12 90 38 Z" fill="#172554"/>
+                            <rect x="30" y="36" width="60" height="8" rx="3" fill="#0f172a"/>
+                            <circle cx="60" cy="28" r="5" fill="#facc15"/>
+                            <!-- Ojos y bigote -->
+                            <circle cx="51" cy="50" r="3" fill="#111"/>
+                            <circle cx="69" cy="50" r="3" fill="#111"/>
+                            <path d="M46 62 Q60 56 74 62" stroke="#3b2210" stroke-width="4" fill="none"/>
+                        </svg>
+                    </div>
+                    <!-- Cartel central -->
+                    <div class="mb-14 bg-[#8e1616] border-2 border-[#f7dc6f] text-white px-3 py-1.5 rounded-xl shadow-xl text-center">
+                        <div class="font-judge text-xs sm:text-sm font-bold text-[#f7dc6f]">¡ARRESTADO!</div>
+                        <div id="arrest-label" class="text-[10px] sm:text-xs">Escoltar a prisión</div>
+                    </div>
+                    <!-- Policía 2 -->
+                    <div class="police-walking flex flex-col items-center" style="animation-delay:0.18s">
+                        <span class="bg-blue-900 text-yellow-300 text-[10px] font-bold px-2 py-0.5 rounded-full mb-1 border border-yellow-400">🚓</span>
+                        <svg viewBox="0 0 120 150" class="w-20 h-24 sm:w-28 sm:h-32 drop-shadow-2xl">
+                            <rect x="20" y="70" width="10" height="44" rx="5" transform="rotate(20 20 70)" fill="#1f2937" stroke="#000" stroke-width="2"/>
+                            <rect x="30" y="75" width="60" height="62" rx="12" fill="#1e3a8a"/>
+                            <circle cx="72" cy="96" r="6" fill="#facc15"/>
+                            <circle cx="60" cy="52" r="24" fill="#e0ac69"/>
+                            <path d="M30 38 Q60 12 90 38 Z" fill="#172554"/>
+                            <rect x="30" y="36" width="60" height="8" rx="3" fill="#0f172a"/>
+                            <circle cx="60" cy="28" r="5" fill="#facc15"/>
+                            <circle cx="51" cy="50" r="3" fill="#111"/>
+                            <circle cx="69" cy="50" r="3" fill="#111"/>
+                            <path d="M48 63 L72 63" stroke="#111" stroke-width="3" fill="none"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- MESA DEL JUEZ (Controles + Martillo 3D a la derecha)      -->
+            <!-- ========================================================= -->
+            <div class="wood-desk h-44 sm:h-48 md:h-52 w-full relative z-30 shrink-0 px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
+
+                <!-- Panel de Interrogatorio -->
+                <div class="flex-1 flex flex-col justify-between h-full max-w-4xl">
+                    <!-- Selector: Acusador / Acusado / Ambos -->
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <span class="text-[11px] sm:text-xs font-judge text-amber-200/80 uppercase hidden sm:inline">Hablar a:</span>
+                        <button id="tab-accuser" onclick="selectTarget('accuser')" class="px-2.5 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-bold cursor-pointer velvet-btn text-white">
+                            👈 Acusador
+                        </button>
+                        <button id="tab-accused" onclick="selectTarget('accused')" class="px-2.5 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-bold cursor-pointer bg-[#2a150b] text-amber-200 border border-[#7a4526]">
+                            👉 Acusado
+                        </button>
+                        <button id="tab-both" onclick="selectTarget('both')" class="px-2.5 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-bold cursor-pointer bg-[#2a150b] text-amber-200 border border-[#7a4526]">
+                            👥 Ambos
+                        </button>
+                        <span id="judge-turn-status" class="text-[11px] text-amber-300/90 ml-auto hidden md:inline">
+                            Escuchando alegatos...
+                        </span>
+                    </div>
+
+                    <!-- Preguntas rápidas sugeridas -->
+                    <div id="quick-questions" class="flex gap-1.5 overflow-x-auto py-1 no-scrollbar"></div>
+
+                    <!-- Micrófono + Texto + Enviar -->
+                    <div class="flex items-center gap-2">
+                        <button id="mic-btn" onclick="toggleVoiceRecognition()" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full velvet-btn flex items-center justify-center text-xl shrink-0 cursor-pointer" title="Hablar por micrófono">
+                            🎤
+                        </button>
+                        <input
+                            id="judge-input"
+                            type="text"
+                            placeholder="Haz una pregunta al acusado o acusador..."
+                            class="flex-1 h-11 sm:h-12 px-3 sm:px-4 rounded-xl bg-[#1a0d06] border-2 border-[#7a4526] focus:border-[#d4af37] text-amber-50 placeholder-amber-200/40 text-xs sm:text-sm outline-none"
+                            onkeydown="if(event.key==='Enter') sendJudgeMessage()"
+                        />
+                        <button id="send-btn" onclick="sendJudgeMessage()" class="h-11 sm:h-12 px-4 sm:px-5 rounded-xl bg-[#d4af37] hover:bg-[#f7dc6f] text-[#22120a] font-judge font-bold text-xs sm:text-sm shrink-0 cursor-pointer">
+                            Enviar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MARTILLO / MAZO 3D A LA DERECHA -->
+                <div class="flex flex-col items-center justify-center shrink-0 pr-1 sm:pr-4 relative">
+                    <div id="impact-ring" class="hidden absolute bottom-7 w-16 h-6 rounded-full border-4 border-[#f7dc6f] pointer-events-none"></div>
+                    <button id="gavel-btn" onclick="onGavelClick()" class="group relative flex flex-col items-center cursor-pointer focus:outline-none" title="Golpear el martillo para dictar sentencia">
+                        <div id="gavel-anim-wrap" class="w-24 h-24 sm:w-32 sm:h-32 md:w-36 md:h-36 transition-transform group-hover:scale-105">
+                            <svg viewBox="0 0 180 150" class="w-full h-full drop-shadow-2xl">
+                                <!-- Base sonora -->
+                                <ellipse cx="62" cy="126" rx="44" ry="12" fill="#2b1408" stroke="#d4af37" stroke-width="2"/>
+                                <ellipse cx="62" cy="120" rx="38" ry="10" fill="#5c331c"/>
+                                <!-- Mango y cabeza -->
+                                <g>
+                                    <rect x="78" y="64" width="84" height="14" rx="7" transform="rotate(-24 78 64)" fill="#7a4526" stroke="#2e160b" stroke-width="2"/>
+                                    <rect x="130" y="42" width="10" height="16" rx="2" transform="rotate(-24 130 42)" fill="#d4af37"/>
+                                    <g transform="rotate(-24 68 62)">
+                                        <rect x="38" y="34" width="60" height="36" rx="8" fill="#5c331c" stroke="#2a1409" stroke-width="2.5"/>
+                                        <rect x="36" y="32" width="10" height="40" rx="3" fill="#d4af37"/>
+                                        <rect x="90" y="32" width="10" height="40" rx="3" fill="#d4af37"/>
+                                        <rect x="46" y="38" width="44" height="8" rx="4" fill="#8c5432" opacity="0.5"/>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+                        <span class="px-3 py-0.5 -mt-2 rounded-full velvet-btn text-[10px] sm:text-xs font-judge font-bold text-[#f7dc6f] tracking-wider shadow-lg">
+                            SENTENCIA
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. MODAL DE SENTENCIA (Pergamino)                         -->
+        <!-- ========================================================= -->
+        <div id="verdict-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="parchment w-full max-w-lg rounded-2xl p-5 sm:p-7 relative">
+                <button onclick="closeVerdictModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#7d4e24]/20 hover:bg-[#7d4e24]/40 text-[#2c1808] font-bold cursor-pointer">
+                    ✕
+                </button>
+                <div class="text-center mb-4">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-[#8e1616] text-[#f7dc6f] font-judge text-xs font-bold tracking-widest mb-1">
+                        VEREDICTO DEL TRIBUNAL
+                    </span>
+                    <h3 class="font-judge text-xl sm:text-2xl font-extrabold text-[#2c1808]">
+                        Dictar Sentencia Final
+                    </h3>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-xs sm:text-sm font-bold text-[#4a2613] mb-2">
+                        1. Señala al culpable:
+                    </label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button onclick="selectGuilty('accused')" id="guilty-accused" class="py-2 px-2 rounded-xl border-2 border-[#7d4e24] bg-[#8e1616] text-white text-xs font-bold cursor-pointer">
+                            Acusado
+                        </button>
+                        <button onclick="selectGuilty('accuser')" id="guilty-accuser" class="py-2 px-2 rounded-xl border-2 border-[#7d4e24] bg-white/60 text-[#2c1808] text-xs font-bold cursor-pointer">
+                            Acusador
+                        </button>
+                        <button onclick="selectGuilty('both')" id="guilty-both" class="py-2 px-2 rounded-xl border-2 border-[#7d4e24] bg-white/60 text-[#2c1808] text-xs font-bold cursor-pointer">
+                            Ambos
+                        </button>
+                        <button onclick="selectGuilty('none')" id="guilty-none" class="py-2 px-2 rounded-xl border-2 border-[#7d4e24] bg-white/60 text-[#2c1808] text-xs font-bold cursor-pointer">
+                            Inocentes
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    <label class="block text-xs sm:text-sm font-bold text-[#4a2613] mb-1.5">
+                        2. Escribe la condena:
+                    </label>
+                    <textarea id="sentence-text" rows="3" class="w-full p-3 rounded-xl bg-white/85 border-2 border-[#7d4e24] text-[#2c1808] text-sm outline-none focus:border-[#8e1616]"></textarea>
+                </div>
+
+                <button onclick="deliverVerdict()" class="w-full py-3.5 rounded-xl velvet-btn font-judge font-bold text-base sm:text-lg text-white tracking-wide cursor-pointer shadow-xl">
+                    🔨 ¡Dictar Sentencia y Golpear!
+                </button>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 4. PERGAMINO OFICIAL POST-SENTENCIA (Con sello rojo)       -->
+        <!-- ========================================================= -->
+        <div id="official-verdict-card" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 parchment w-[92%] max-w-md rounded-2xl p-5 text-center">
+            <div class="flex justify-center mb-2">
+                <div class="wax-seal w-12 h-12 rounded-full flex items-center justify-center text-yellow-200 font-judge text-xs font-bold">
+                    ⚖️
+                </div>
+            </div>
+            <h4 class="font-judge text-lg font-extrabold text-[#8e1616] uppercase">Sentencia Oficial</h4>
+            <p id="official-verdict-body" class="text-xs sm:text-sm font-semibold text-[#2c1808] mt-1 mb-4"></p>
+            <button onclick="returnToMenu()" class="px-5 py-2.5 rounded-xl velvet-btn font-judge font-bold text-xs sm:text-sm text-white cursor-pointer">
+                Volver al Menú de Casos
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // --- DATOS DE LOS CASOS ---
+        const CASES = {
+            cerditos: {
+                id: 'cerditos',
+                title: 'El Lobo Feroz vs. Los Tres Cerditos',
+                charge: 'Soplar y derrumbar casas de paja y madera sin licencia de demolición.',
+                accuserName: 'Cerdito Albañil',
+                accusedName: 'Lobo Feroz',
+                accuserOpening: '¡Señor Juez! Exigimos justicia. El señor Lobo tomó aire de forma ilegal y derrumbó las casas de paja y madera de mis hermanos sin licencia de obras.',
+                accusedOpening: '¡Protesto, Su Señoría! Yo solo tenía una alergia primaveral terrible y estornudé cerca de sus chozas mal construidas. ¡Deberían agradecerme la inspección gratuita!',
+                quickQuestions: ['¿Dónde estabas?', '¿Tienes testigos?', '¡No mientas!'],
+                defaultSentence: 'Condenado a reconstruir las casas con ladrillos y tomar clases de control de estornudos.',
+                accuserSvg: () => createPigSvg(),
+                accusedSvg: () => createWolfSvg(false)
+            },
+            ricitos: {
+                id: 'ricitos',
+                title: 'Ricitos de Oro vs. Familia Oso',
+                charge: 'Allanamiento de morada, robo de gachas y daños a silla artesanal.',
+                accuserName: 'Papá Oso',
+                accusedName: 'Ricitos de Oro',
+                accuserOpening: '¡Su Señoría! Salimos a pasear y al volver encontramos a esta jovencita durmiendo en nuestra cama, las gachas comidas y la silla de mi hijo hecha astillas.',
+                accusedOpening: '¡Señor Juez! La puerta estaba abierta y las gachas olían delicioso. Solo probé un poquito por si estaban envenenadas, y esa silla claramente tenía garantía vencida.',
+                quickQuestions: ['¿Dónde estabas?', '¿Tienes testigos?', '¡No mientas!'],
+                defaultSentence: 'Condenada a cocinar diez ollas de gachas y reparar la silla pequeña.',
+                accuserSvg: () => createBearSvg(),
+                accusedSvg: () => createGoldilocksSvg()
+            },
+            caperucita: {
+                id: 'caperucita',
+                title: 'Caperucita Roja vs. El Lobo Feroz',
+                charge: 'Suplantación de identidad de la abuelita y uso no autorizado de camisón.',
+                accuserName: 'Caperucita Roja',
+                accusedName: 'Lobo Feroz',
+                accuserOpening: '¡Señor Juez! Este lobo descarado se puso el gorro de mi abuelita, se metió en su cama e intentó engañarme con esos dientes enormes. ¡Casi me da un infarto!',
+                accusedOpening: '¡Su Señoría, es un malentendido de moda! Estaba haciendo un homenaje teatral a la abuela porque adoro sus camisones. ¡Solo quería una galleta de la cesta!',
+                quickQuestions: ['¿Dónde estabas?', '¿Tienes testigos?', '¡No mientas!'],
+                defaultSentence: 'Condenado a devolver el camisón lavado y escoltar a la abuelita a misa.',
+                accuserSvg: () => createRedRidingHoodSvg(),
+                accusedSvg: () => createWolfSvg(true)
+            }
+        };
+
+        // --- ESTADO GLOBAL ---
+        let currentCase = null;
+        let currentTarget = 'accuser';
+        let guiltyChoice = 'accused';
+        let soundEnabled = true;
+        let recognition = null;
+        let isListening = false;
+        let audioCtx = null;
+
+        // --- PERSONAJES SVG EXPRESIVOS (boca animada, brazo y sudor) ---
+        function createPigSvg() {
+            return `
+            <svg viewBox="0 0 180 180" class="w-full h-full drop-shadow-xl">
+                <g class="char-body">
+                    <rect class="char-arm" x="24" y="122" width="22" height="44" rx="10" fill="#1e40af"/>
+                    <rect x="44" y="118" width="92" height="60" rx="26" fill="#1d4ed8"/>
+                    <path d="M72 118 L90 148 L108 118" fill="#ffffff"/>
+                    <path d="M84 128 L90 156 L96 128 Z" fill="#b91c1c"/>
+                    <ellipse cx="48" cy="52" rx="18" ry="22" transform="rotate(-25 48 52)" fill="#fda4af" stroke="#be123c" stroke-width="2"/>
+                    <ellipse cx="132" cy="52" rx="18" ry="22" transform="rotate(25 132 52)" fill="#fda4af" stroke="#be123c" stroke-width="2"/>
+                    <circle cx="90" cy="84" r="46" fill="#fecdd3" stroke="#be123c" stroke-width="2.5"/>
+                    <circle cx="72" cy="74" r="6" fill="#1f2937"/>
+                    <circle cx="108" cy="74" r="6" fill="#1f2937"/>
+                    <path d="M60 62 L80 68" stroke="#7f1d1d" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M120 62 L100 68" stroke="#7f1d1d" stroke-width="4" stroke-linecap="round"/>
+                    <ellipse cx="90" cy="96" rx="20" ry="13" fill="#fda4af" stroke="#be123c" stroke-width="2"/>
+                    <circle cx="83" cy="96" r="3.5" fill="#881337"/>
+                    <circle cx="97" cy="96" r="3.5" fill="#881337"/>
+                    <ellipse class="char-mouth" cx="90" cy="116" rx="12" ry="6" fill="#7f1d1d"/>
+                    <path class="sweat hidden" d="M124 64 Q130 74 124 80 Q118 74 124 64 Z" fill="#38bdf8"/>
+                </g>
+            </svg>`;
+        }
+
+        function createWolfSvg(withBonnet = false) {
+            return `
+            <svg viewBox="0 0 180 180" class="w-full h-full drop-shadow-xl">
+                <g class="char-body">
+                    <rect class="char-arm" x="134" y="122" width="22" height="44" rx="10" fill="${withBonnet ? '#ec4899' : '#374151'}"/>
+                    <rect x="40" y="118" width="100" height="60" rx="24" fill="${withBonnet ? '#f472b6' : '#374151'}"/>
+                    <path d="M70 118 L90 148 L110 118" fill="#f3f4f6"/>
+                    <polygon points="44,68 38,18 76,50" fill="#4b5563" stroke="#1f2937" stroke-width="2"/>
+                    <polygon points="136,68 142,18 104,50" fill="#4b5563" stroke="#1f2937" stroke-width="2"/>
+                    <ellipse cx="90" cy="86" rx="46" ry="42" fill="#6b7280" stroke="#1f2937" stroke-width="2.5"/>
+                    ${withBonnet ? `<path d="M46 66 Q90 12 134 66" fill="#fbcfe8" stroke="#db2777" stroke-width="4"/>` : ''}
+                    <circle cx="72" cy="74" r="6" fill="#fef08a" stroke="#111" stroke-width="1.5"/>
+                    <circle cx="72" cy="74" r="2.5" fill="#111"/>
+                    <circle cx="108" cy="74" r="6" fill="#fef08a" stroke="#111" stroke-width="1.5"/>
+                    <circle cx="108" cy="74" r="2.5" fill="#111"/>
+                    <ellipse cx="90" cy="96" rx="24" ry="15" fill="#d1d5db"/>
+                    <circle cx="90" cy="88" r="7" fill="#111827"/>
+                    <ellipse class="char-mouth" cx="90" cy="112" rx="14" ry="7" fill="#7f1d1d"/>
+                    <path class="sweat hidden" d="M52 60 Q58 70 52 76 Q46 70 52 60 Z" fill="#38bdf8"/>
+                </g>
+            </svg>`;
+        }
+
+        function createBearSvg() {
+            return `
+            <svg viewBox="0 0 180 180" class="w-full h-full drop-shadow-xl">
+                <g class="char-body">
+                    <rect class="char-arm" x="22" y="122" width="22" height="44" rx="10" fill="#166534"/>
+                    <rect x="38" y="116" width="104" height="62" rx="28" fill="#15803d"/>
+                    <circle cx="50" cy="48" r="17" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+                    <circle cx="130" cy="48" r="17" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+                    <circle cx="90" cy="84" r="48" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
+                    <circle cx="72" cy="74" r="5.5" fill="#111"/>
+                    <circle cx="108" cy="74" r="5.5" fill="#111"/>
+                    <path d="M58 62 L82 68" stroke="#2a0f02" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M122 62 L98 68" stroke="#2a0f02" stroke-width="4" stroke-linecap="round"/>
+                    <ellipse cx="90" cy="98" rx="22" ry="16" fill="#d97706"/>
+                    <ellipse cx="90" cy="92" rx="9" ry="6" fill="#1f2937"/>
+                    <ellipse class="char-mouth" cx="90" cy="112" rx="12" ry="6" fill="#450a0a"/>
+                    <path class="sweat hidden" d="M126 62 Q132 72 126 78 Q120 72 126 62 Z" fill="#38bdf8"/>
+                </g>
+            </svg>`;
+        }
+
+        function createGoldilocksSvg() {
+            return `
+            <svg viewBox="0 0 180 180" class="w-full h-full drop-shadow-xl">
+                <g class="char-body">
+                    <rect class="char-arm" x="134" y="122" width="20" height="42" rx="10" fill="#1d4ed8"/>
+                    <rect x="44" y="118" width="92" height="60" rx="24" fill="#2563eb"/>
+                    <circle cx="90" cy="72" r="48" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                    <circle cx="52" cy="84" r="18" fill="#facc15"/>
+                    <circle cx="128" cy="84" r="18" fill="#facc15"/>
+                    <circle cx="90" cy="86" r="38" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+                    <circle cx="75" cy="80" r="5" fill="#1f2937"/>
+                    <circle cx="105" cy="80" r="5" fill="#1f2937"/>
+                    <circle cx="66" cy="94" r="6" fill="#fb7185" opacity="0.5"/>
+                    <circle cx="114" cy="94" r="6" fill="#fb7185" opacity="0.5"/>
+                    <ellipse class="char-mouth" cx="90" cy="106" rx="10" ry="5.5" fill="#be123c"/>
+                    <path class="sweat hidden" d="M58 64 Q64 74 58 80 Q52 74 58 64 Z" fill="#38bdf8"/>
+                </g>
+            </svg>`;
+        }
+
+        function createRedRidingHoodSvg() {
+            return `
+            <svg viewBox="0 0 180 180" class="w-full h-full drop-shadow-xl">
+                <g class="char-body">
+                    <rect class="char-arm" x="26" y="122" width="20" height="42" rx="10" fill="#991b1b"/>
+                    <path d="M36 178 L58 102 L122 102 L144 178 Z" fill="#b91c1c"/>
+                    <circle cx="90" cy="82" r="48" fill="#991b1b" stroke="#450a0a" stroke-width="2"/>
+                    <circle cx="90" cy="88" r="36" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+                    <circle cx="76" cy="82" r="5" fill="#1f2937"/>
+                    <circle cx="104" cy="82" r="5" fill="#1f2937"/>
+                    <path d="M66 72 L82 76" stroke="#7c2d12" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M114 72 L98 76" stroke="#7c2d12" stroke-width="3" stroke-linecap="round"/>
+                    <ellipse class="char-mouth" cx="90" cy="106" rx="10" ry="5.5" fill="#991b1b"/>
+                    <path class="sweat hidden" d="M122 66 Q128 76 122 82 Q116 76 122 66 Z" fill="#38bdf8"/>
+                </g>
+            </svg>`;
+        }
+
+        // --- PÚBLICO ANIMADO ---
+        function renderAudience() {
+            const container = document.getElementById('audience-container');
+            const colors = ['#7c2d12', '#1e3a8a', '#3f6212', '#581c87', '#831843', '#374151', '#92400e'];
+            const skins = ['#fde68a', '#e0ac69', '#f1c27d', '#c68642', '#ffdbac'];
+            container.innerHTML = Array.from({ length: 7 }, (_, i) => `
+                <div class="crowd-member crowd-bob flex flex-col items-center" style="animation-delay:${(i * 0.3).toFixed(2)}s">
+                    <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-full border border-black/40" style="background:${skins[i % skins.length]}"></div>
+                    <div class="w-9 h-7 sm:w-12 sm:h-9 rounded-t-xl -mt-1 border border-black/30" style="background:${colors[i % colors.length]}"></div>
+                </div>
+            `).join('');
+        }
+
+        function reactAudience(type = 'shock') {
+            const members = document.querySelectorAll('.crowd-member');
+            const signs = document.getElementById('crowd-signs');
+            signs.innerHTML = '';
+
+            members.forEach((el, idx) => {
+                el.classList.remove('crowd-shocked', 'crowd-cheer');
+                void el.offsetWidth;
+                if (type === 'cheer') {
+                    el.classList.add('crowd-cheer');
+                } else {
+                    setTimeout(() => el.classList.add('crowd-shocked'), idx * 45);
+                }
+            });
+
+            const symbols = type === 'cheer' ? ['👏', '🎉', '⚖️'] : ['!?', '😮', '!!'];
+            signs.innerHTML = symbols.map(s => `
+                <span class="sign-pop font-judge font-extrabold text-base sm:text-xl text-[#f7dc6f] drop-shadow">${s}</span>
+            `).join('');
+        }
+
+        // --- SONIDO DE MARTILLO (Web Audio API) ---
+        function playGavelSound(doubleHit = false) {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const hit = (offset) => {
+                const now = audioCtx.currentTime + offset;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(165, now);
+                osc.frequency.exponentialRampToValueAtTime(40, now + 0.12);
+                gain.gain.setValueAtTime(0.95, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.22);
+            };
+            hit(0);
+            if (doubleHit) hit(0.22);
+        }
+
+        // --- SÍNTESIS DE VOZ + LIP-SYNC ---
+        function speakText(text, role = 'judge', onEnd = null) {
+            if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+            const accuserWrap = document.getElementById('accuser-svg-wrap');
+            const accusedWrap = document.getElementById('accused-svg-wrap');
+            accuserWrap.classList.remove('talking', 'nervous');
+            accusedWrap.classList.remove('talking', 'nervous');
+
+            if (role === 'accuser') accuserWrap.classList.add('talking');
+            if (role === 'accused') accusedWrap.classList.add('talking', 'nervous');
+            if (role === 'both') {
+                accuserWrap.classList.add('talking');
+                accusedWrap.classList.add('talking', 'nervous');
+            }
+
+            if (!soundEnabled || !window.speechSynthesis) {
+                setTimeout(() => {
+                    accuserWrap.classList.remove('talking');
+                    accusedWrap.classList.remove('talking');
+                    if (onEnd) onEnd();
+                }, 2000);
+                return;
+            }
+
+            const utt = new SpeechSynthesisUtterance(text);
+            utt.lang = 'es-ES';
+            if (role === 'accuser') { utt.pitch = 1.25; utt.rate = 1.05; }
+            else if (role === 'accused') { utt.pitch = 0.78; utt.rate = 1.0; }
+            else { utt.pitch = 0.92; utt.rate = 0.95; }
+
+            const finish = () => {
+                accuserWrap.classList.remove('talking');
+                accusedWrap.classList.remove('talking');
+                if (onEnd) onEnd();
+            };
+            utt.onend = finish;
+            utt.onerror = finish;
+            window.speechSynthesis.speak(utt);
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-toggle-btn').textContent = soundEnabled ? '🔊 Voz ON' : '🔇 Voz OFF';
+            if (!soundEnabled && window.speechSynthesis) window.speechSynthesis.cancel();
+        }
+
+        // --- NAVEGACIÓN Y FLUJO DEL JUICIO ---
+        function startCase(caseId) {
+            currentCase = CASES[caseId];
+            document.getElementById('menu-screen').classList.add('hidden');
+            document.getElementById('courtroom-screen').classList.remove('hidden');
+            document.getElementById('official-verdict-card').classList.add('hidden');
+
+            const police = document.getElementById('police-squad');
+            police.classList.add('hidden');
+            police.style.transform = 'translateX(-140%)';
+
+            document.getElementById('accuser-stage').style.transform = 'translateX(0)';
+            document.getElementById('accused-stage').style.transform = 'translateX(0)';
+
+            document.getElementById('court-case-title').textContent = currentCase.title;
+            document.getElementById('accuser-name-label').textContent = currentCase.accuserName;
+            document.getElementById('accused-name-label').textContent = currentCase.accusedName;
+            document.getElementById('accuser-svg-wrap').innerHTML = currentCase.accuserSvg();
+            document.getElementById('accused-svg-wrap').innerHTML = currentCase.accusedSvg();
+            document.getElementById('sentence-text').value = currentCase.defaultSentence;
+
+            renderAudience();
+            renderQuickQuestions();
+            selectTarget('accuser');
+
+            // Fase 1: Habla el Acusador
+            updateDialogue(currentCase.accuserName, currentCase.accuserOpening, 'Fase 1: Acusación');
+            reactAudience('shock');
+            speakText(currentCase.accuserOpening, 'accuser', () => {
+                // Fase 2: Habla el Acusado
+                setTimeout(() => {
+                    updateDialogue(currentCase.accusedName, currentCase.accusedOpening, 'Fase 2: Defensa');
+                    reactAudience('shock');
+                    speakText(currentCase.accusedOpening, 'accused', () => {
+                        // Fase 3: Turno del Juez
+                        document.getElementById('judge-turn-status').textContent = '¡Tu turno, Juez!';
+                        updateDialogue('Tribunal', '¡Tu turno, Su Señoría! Interroga por voz o texto, o golpea el martillo.', 'Fase 3: Interrogatorio');
+                    });
+                }, 400);
+            });
+        }
+
+        function returnToMenu() {
+            if (window.speechSynthesis) window.speechSynthesis.cancel();
+            stopVoiceRecognition();
+            document.getElementById('courtroom-screen').classList.add('hidden');
+            document.getElementById('verdict-modal').classList.add('hidden');
+            document.getElementById('official-verdict-card').classList.add('hidden');
+            document.getElementById('menu-screen').classList.remove('hidden');
+        }
+
+        function renderQuickQuestions() {
+            document.getElementById('quick-questions').innerHTML = currentCase.quickQuestions.map(q => `
+                <button onclick="askQuickQuestion('${q.replace(/'/g, "\\'")}')" class="shrink-0 px-2.5 py-1 rounded-full bg-[#3e2112] hover:bg-[#5c331c] border border-[#d4af37]/40 text-[11px] sm:text-xs text-amber-100 cursor-pointer">
+                    💬 ${q}
+                </button>
+            `).join('');
+        }
+
+        function askQuickQuestion(q) {
+            document.getElementById('judge-input').value = q;
+            sendJudgeMessage();
+        }
+
+        function selectTarget(target) {
+            currentTarget = target;
+            ['accuser', 'accused', 'both'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                btn.className = t === target
+                    ? 'px-2.5 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-bold cursor-pointer velvet-btn text-white'
+                    : 'px-2.5 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-bold cursor-pointer bg-[#2a150b] text-amber-200 border border-[#7a4526]';
+            });
+        }
+
+        function updateDialogue(speaker, text, phase) {
+            document.getElementById('speaker-label').textContent = speaker;
+            document.getElementById('dialogue-text').textContent = text;
+            document.getElementById('phase-pill').textContent = phase;
+        }
+
+        // --- MICRÓFONO (SpeechRecognition es-ES) ---
+        function toggleVoiceRecognition() {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) {
+                updateDialogue('Aviso', 'Tu navegador no soporta micrófono. Usa el cuadro de texto.', 'Sin micro');
+                return;
+            }
+            if (isListening) { stopVoiceRecognition(); return; }
+
+            recognition = new SR();
+            recognition.lang = 'es-ES';
+            recognition.interimResults = false;
+            recognition.onstart = () => {
+                isListening = true;
+                document.getElementById('mic-btn').classList.add('mic-active');
+                updateDialogue('Escuchando al Juez...', 'Habla ahora por tu micrófono...', '🎤 Grabando');
+            };
+            recognition.onresult = (e) => {
+                document.getElementById('judge-input').value = e.results[0][0].transcript;
+                sendJudgeMessage();
+            };
+            recognition.onerror = stopVoiceRecognition;
+            recognition.onend = stopVoiceRecognition;
+            recognition.start();
+        }
+
+        function stopVoiceRecognition() {
+            isListening = false;
+            document.getElementById('mic-btn').classList.remove('mic-active');
+            if (recognition) { try { recognition.stop(); } catch (e) {} }
+        }
+
+        // --- GEMINI API + RESPALDO GRACIOSO ---
+        async function sendJudgeMessage() {
+            const input = document.getElementById('judge-input');
+            const question = input.value.trim();
+            if (!question || !currentCase) return;
+            input.value = '';
+
+            const label = currentTarget === 'accuser' ? currentCase.accuserName
+                : currentTarget === 'accused' ? currentCase.accusedName : 'Ambos testigos';
+
+            updateDialogue('Juez', `"${question}"`, 'Interrogando...');
+            const reply = await fetchCharacterReply(currentTarget, question);
+            updateDialogue(label, reply, 'Respuesta');
+            reactAudience('shock');
+            speakText(reply, currentTarget);
+        }
+
+        async function fetchCharacterReply(role, question) {
+            const targetName = role === 'accuser' ? currentCase.accuserName
+                : role === 'accused' ? currentCase.accusedName : `${currentCase.accuserName} y ${currentCase.accusedName}`;
+
+            const systemPrompt = `Eres ${targetName} en el juicio cómico "Tribunal Supremo de Cuentos" (${currentCase.title}). Responde al Juez en español, muy gracioso, teatral y breve (máximo 2 frases).`;
+
+            try {
+                const apiKey = "";
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: `El Juez pregunta: "${question}". Responde en personaje.` }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    })
+                });
+                if (!res.ok) throw new Error('fallback');
+                const data = await res.json();
+                const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (text) return text.trim();
+                throw new Error('empty');
+            } catch {
+                const pool = role === 'accuser'
+                    ? ['¡Su Señoría, tengo testigos en todo el bosque que lo confirman!', '¡Juro por mi cuento que digo toda la verdad!']
+                    : ['¡Señor Juez, eso es una exageración! Solo fue un pequeño accidente.', '¡Protesto! Cualquiera en mi lugar habría hecho lo mismo.'];
+                return pool[Math.floor(Math.random() * pool.length)];
+            }
+        }
+
+        // --- MARTILLO, SENTENCIA, CONFETTI Y POLICÍAS ---
+        function animateGavel(doubleHit = false) {
+            const gavel = document.getElementById('gavel-anim-wrap');
+            const ring = document.getElementById('impact-ring');
+            const root = document.getElementById('app-root');
+
+            gavel.classList.remove('gavel-hitting');
+            ring.classList.remove('impact-ring', 'hidden');
+            root.classList.remove('shake');
+            void gavel.offsetWidth;
+
+            gavel.classList.add('gavel-hitting');
+            ring.classList.add('impact-ring');
+            root.classList.add('shake');
+            playGavelSound(doubleHit);
+            setTimeout(() => ring.classList.add('hidden'), 560);
+        }
+
+        function onGavelClick() {
+            animateGavel(false);
+            setTimeout(openVerdictModal, 320);
+        }
+
+        function openVerdictModal() {
+            document.getElementById('verdict-modal').classList.remove('hidden');
+        }
+
+        function closeVerdictModal() {
+            document.getElementById('verdict-modal').classList.add('hidden');
+        }
+
+        function selectGuilty(choice) {
+            guiltyChoice = choice;
+            ['accused', 'accuser', 'both', 'none'].forEach(c => {
+                document.getElementById(`guilty-${c}`).className = c === choice
+                    ? 'py-2 px-2 rounded-xl border-2 border-[#7d4e24] bg-[#8e1616] text-white text-xs font-bold cursor-pointer'
+                    : 'py-2 px-2 rounded-xl border-2 border-[#7d4e24] bg-white/60 text-[#2c1808] text-xs font-bold cursor-pointer';
+            });
+        }
+
+        function launchConfetti() {
+            const colors = ['#f7dc6f', '#b91c1c', '#ffffff', '#d4af37', '#2563eb'];
+            for (let i = 0; i < 36; i++) {
+                const div = document.createElement('div');
+                div.className = 'confetti-piece';
+                div.style.left = `${Math.random() * 100}vw`;
+                div.style.backgroundColor = colors[i % colors.length];
+                div.style.animationDuration = `${2 + Math.random() * 2}s`;
+                document.body.appendChild(div);
+                setTimeout(() => div.remove(), 4200);
+            }
+        }
+
+        function deliverVerdict() {
+            const sentence = document.getElementById('sentence-text').value.trim() || currentCase.defaultSentence;
+            closeVerdictModal();
+            animateGavel(true);
+            reactAudience('cheer');
+            launchConfetti();
+
+            let guiltyText = 'Nadie (todos inocentes)';
+            if (guiltyChoice === 'accused') guiltyText = currentCase.accusedName;
+            else if (guiltyChoice === 'accuser') guiltyText = currentCase.accuserName;
+            else if (guiltyChoice === 'both') guiltyText = `${currentCase.accuserName} y ${currentCase.accusedName}`;
+
+            const verdictSpeech = guiltyChoice === 'none'
+                ? `¡Se dicta sentencia! Declaro inocentes a ambas partes. ${sentence}`
+                : `¡Se dicta sentencia! Declaro culpable a ${guiltyText}. ${sentence} ¡Guardias, llévenselo!`;
+
+            updateDialogue('Sentencia Final', verdictSpeech, 'Caso Cerrado');
+            document.getElementById('official-verdict-body').textContent = `${guiltyText}: ${sentence}`;
+            speakText(verdictSpeech, 'judge');
+
+            if (guiltyChoice !== 'none') {
+                const police = document.getElementById('police-squad');
+                document.getElementById('arrest-label').textContent = `Detenido: ${guiltyText}`;
+                police.classList.remove('hidden');
+                setTimeout(() => { police.style.transform = 'translateX(35vw)'; }, 120);
+
+                // Luego se llevan al culpable fuera de la pantalla
+                setTimeout(() => {
+                    police.style.transform = 'translateX(130vw)';
+                    if (guiltyChoice === 'accused' || guiltyChoice === 'both') {
+                        document.getElementById('accused-stage').style.transform = 'translateX(150vw)';
+                    }
+                    if (guiltyChoice === 'accuser' || guiltyChoice === 'both') {
+                        document.getElementById('accuser-stage').style.transform = 'translateX(180vw)';
+                    }
+                }, 2200);
+            }
+
+            setTimeout(() => {
+                document.getElementById('official-verdict-card').classList.remove('hidden');
+            }, 1400);
+        }
+    </script>
+</body>
+</html>
