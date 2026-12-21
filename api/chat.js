@@ -5,8 +5,8 @@ export default async function handler(req, res) {
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({
-      reply: "¡Protesto, Señoría! Falta GEMINI_API_KEY en Vercel.",
+    return res.status(200).json({
+      reply: "Falta GEMINI_API_KEY en Vercel.",
     });
   }
 
@@ -28,34 +28,43 @@ export default async function handler(req, res) {
       prompt ||
       `Historial:\n${historial}\n\nEl juez pregunta: ${preguntaJuez}`;
 
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemInstruction }] },
-          contents: [{ role: "user", parts: [{ text: finalPrompt }] }],
-        }),
+    const models = ["gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-2.5-flash"];
+    let lastError = "revisa la API key o la cuota";
+
+    for (const model of models) {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents: [{ role: "user", parts: [{ text: finalPrompt }] }],
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (response.ok) {
+        const reply =
+          data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ||
+          "Me acojo a mi derecho a guardar silencio, Señoría.";
+
+        return res.status(200).json({ reply });
       }
-    );
 
-    const data = await response.json();
+      lastError = `Error ${response.status} (${model}): ${data?.error?.message || "revisa la API key"}`;
 
-    if (!response.ok) {
-      return res.status(200).json({
-        reply: "¡Protesto, Señoría! La IA no ha podido responder ahora mismo.",
-      });
+      if (response.status !== 404 && response.status !== 429) {
+        break;
+      }
     }
 
-    const reply =
-      data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ||
-      "Me acojo a mi derecho a guardar silencio, Señoría.";
-
-    return res.status(200).json({ reply });
-  } catch {
+    return res.status(200).json({ reply: lastError });
+  } catch (err) {
     return res.status(200).json({
-      reply: "¡Protesto, Señoría! Se ha caído la conexión con el tribunal.",
+      reply: `Error de red: ${err?.message || "falló la conexión"}`,
     });
   }
 }
