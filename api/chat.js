@@ -11,11 +11,18 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { rol = "acusado", caso = "juicio", historial = "", preguntaJuez = "", persona = "", prompt = "" } = req.body || {};
+    const {
+      rol = "acusado",
+      caso = "Tribunal Supremo de Cuentos",
+      historial = "",
+      preguntaJuez = "",
+      persona = "",
+      prompt = "",
+    } = req.body || {};
 
     const systemInstruction =
       persona ||
-      `Eres ${rol} en un juicio cómico de cuentos (${caso}). Responde en español, en 1-2 frases cortas, con carácter y defendiendo tu postura.`;
+      `Eres ${rol} en el juicio "${caso}". Responde en español, en 1-2 frases cortas, con humor y defendiendo tu postura.`;
 
     const finalPrompt =
       prompt ||
